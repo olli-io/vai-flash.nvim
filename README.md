@@ -3,6 +3,25 @@
 `flash.nvim` lets you navigate your code with search labels,
 enhanced character motions, and Treesitter integration.
 
+> [!NOTE]
+> This is a fork of [flash.nvim](https://github.com/folke/flash.nvim) that
+> brings the [vai.nvim](https://github.com/johnpmitsch/vai.nvim) char-pair
+> labelling model to flash. It differs from upstream as follows:
+>
+> - **Two-character jump labels.** Labels are two keystrokes instead of one.
+>   Tier-1 doubles (`ff`, `jj`, `dd`, …) are generated first and assigned to the
+>   closest matches, followed by tier-2 pairs (`fj`, `jf`, …) for the rest. This
+>   removes the single-character label limit so every match can get a label.
+> - **Labels overlay the match.** The matched character is hidden and the jump
+>   label is drawn on top of it, so labels never add columns or shift the text.
+>   Adjacent/overlapping matches are handled so labels don't collide.
+> - **vai label alphabet by default.** `labels` defaults to
+>   `asdfgjklwertyuiocvn` (easy-reach keys, hard-to-reach keys dropped) and
+>   uppercase labels are off by default.
+> - **Case-insensitive character motions.** `f`, `t`, `F`, `T` match regardless
+>   of case.
+> - `M.skip` is deprecated.
+
 <table>
   <tr>
     <th>Search Integration</th>
